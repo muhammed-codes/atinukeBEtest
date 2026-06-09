@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-export const TestEndpoint = ({ title, method, path, hasBody = false, baseUrl }) => {
+export const TestEndpoint = ({ title, method, path, hasBody = false, baseUrl, token }) => {
   const paramMatches = path.match(/:[a-zA-Z]+/g) || [];
   const initialParams = {};
   paramMatches.forEach((match) => {
@@ -34,6 +34,10 @@ export const TestEndpoint = ({ title, method, path, hasBody = false, baseUrl }) 
         "Content-Type": "application/json",
       },
     };
+
+    if (token) {
+      options.headers["Authorization"] = `Bearer ${token}`;
+    }
 
     if (hasBody && body) {
       options.body = body;

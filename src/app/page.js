@@ -3,74 +3,71 @@ import { useState } from "react";
 import { TestEndpoint } from "@/components/TestEndpoint";
 
 const endpoints = [
-  // Tree
-  { title: "Get Tree", method: "GET", path: "/tree" },
-  { title: "Get Tree Depth", method: "GET", path: "/tree/depth/:level" },
-  { title: "Get Ancestors", method: "GET", path: "/tree/:memberId/ancestors" },
-  { title: "Get Tree Member", method: "GET", path: "/tree/:memberId" },
-  
   // Auth
-  { title: "Admin Login", method: "POST", path: "/auth/admin/login", hasBody: true },
-  { title: "Verify Access Code", method: "POST", path: "/auth/verify-access-code", hasBody: true },
-  
-  // Children
-  { title: "Get Children by Marriage", method: "GET", path: "/marriages/:id/children" },
-  { title: "Get Children by Member", method: "GET", path: "/members/:id/children" },
-  { title: "Create Child (Marriage)", method: "POST", path: "/marriages/:id/children", hasBody: true },
-  { title: "Create Child (Member)", method: "POST", path: "/members/:id/children", hasBody: true },
-  { title: "Update Child", method: "PUT", path: "/children/:id", hasBody: true },
-  { title: "Delete Child", method: "DELETE", path: "/children/:id" },
+  { title: "Test Environment", method: "GET", path: "/auth/test-env" },
+  { title: "Sign Up", method: "POST", path: "/auth/signup", hasBody: true },
+  { title: "Log In", method: "POST", path: "/auth/login", hasBody: true },
 
-  // Members
-  { title: "Get Members", method: "GET", path: "/members" },
-  { title: "Get Member by ID", method: "GET", path: "/members/:id" },
-  { title: "Create Member", method: "POST", path: "/members", hasBody: true },
-  { title: "Update Member", method: "PUT", path: "/members/:id", hasBody: true },
-  { title: "Delete Member", method: "DELETE", path: "/members/:id" },
-  { title: "Lookup Member", method: "POST", path: "/members/lookup", hasBody: true },
+  // Profile
+  { title: "Get Current Profile", method: "GET", path: "/auth/me" },
+  { title: "Update Profile", method: "PUT", path: "/auth/me", hasBody: true },
+
+  // Body
+  { title: "Create Body (Admin)", method: "POST", path: "/body", hasBody: true },
+  { title: "Get Family Tree", method: "GET", path: "/body/tree" },
+  { title: "Get Paginated Bodies", method: "GET", path: "/body" },
+  { title: "Get Body by ID", method: "GET", path: "/body/:id" },
+  { title: "Update Body", method: "PUT", path: "/body/:id", hasBody: true },
+  { title: "Add Spouse (Admin)", method: "POST", path: "/body/:id/spouse", hasBody: true },
+  { title: "Update Spouse Status", method: "PUT", path: "/body/:id/spouse/:spouseId", hasBody: true },
+  { title: "Remove Spouse (Admin)", method: "DELETE", path: "/body/:id/spouse/:spouseId" },
 
   // Admin
-  { title: "Admin Stats", method: "GET", path: "/admin/dashboard/stats" },
-  { title: "Admin Members", method: "GET", path: "/admin/members" },
-  { title: "Admin Update Member", method: "PUT", path: "/admin/members/:id", hasBody: true },
-  { title: "Admin Delete Member", method: "DELETE", path: "/admin/members/:id" },
-  { title: "Admin Access Codes", method: "GET", path: "/admin/access-codes" },
+  { title: "List Users (Admin)", method: "GET", path: "/admin/users" },
+  { title: "Approve User (Admin)", method: "PUT", path: "/admin/users/:id/approve" },
+  { title: "Decline User (Admin)", method: "PUT", path: "/admin/users/:id/decline" },
+  { title: "Promote User to Admin", method: "PUT", path: "/admin/users/:id/promote" },
+  { title: "Link Body to User", method: "PUT", path: "/admin/users/:id/body", hasBody: true },
+  { title: "Unlink Body from User", method: "DELETE", path: "/admin/users/:id/body" },
 
-  // Upload
-  { title: "Upload Photo", method: "POST", path: "/upload/photo", hasBody: true },
-  { title: "Delete Photo", method: "DELETE", path: "/upload/photo", hasBody: true },
-
-  // Access Codes
-  { title: "Get Access Codes", method: "GET", path: "/access-codes" },
-  { title: "Generate Access Code", method: "POST", path: "/access-codes/generate", hasBody: true },
-  { title: "Delete Access Code", method: "DELETE", path: "/access-codes/:id" },
-
-  // Marriages
-  { title: "Get Marriages", method: "GET", path: "/members/:id/marriages" },
-  { title: "Create Marriage", method: "POST", path: "/members/:id/marriages", hasBody: true },
-  { title: "Update Marriage", method: "PUT", path: "/marriages/:id", hasBody: true },
-  { title: "Delete Marriage", method: "DELETE", path: "/marriages/:id" },
+  // Cloudinary
+  { title: "Get Signed Upload Params", method: "GET", path: "/cloudinary/sign" },
 ];
 
 const Page = () => {
   const [baseUrl, setBaseUrl] = useState("http://localhost:3000");
+  const [token, setToken] = useState("");
 
   return (
     <div className="min-h-screen bg-gray-100 p-8 text-black">
       <div className="max-w-4xl mx-auto">
         <h1 className="text-3xl font-bold mb-6 text-gray-900">API Endpoint Tester</h1>
         
-        <div className="bg-white p-4 rounded shadow mb-8">
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            API Base URL
-          </label>
-          <input
-            type="text"
-            className="w-full border border-gray-300 rounded px-4 py-2 text-black"
-            value={baseUrl}
-            onChange={(e) => setBaseUrl(e.target.value)}
-            placeholder="http://localhost:3000"
-          />
+        <div className="bg-white p-4 rounded shadow mb-8 flex flex-col gap-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              API Base URL
+            </label>
+            <input
+              type="text"
+              className="w-full border border-gray-300 rounded px-4 py-2 text-black"
+              value={baseUrl}
+              onChange={(e) => setBaseUrl(e.target.value)}
+              placeholder="http://localhost:3000"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Bearer Token (Optional)
+            </label>
+            <input
+              type="text"
+              className="w-full border border-gray-300 rounded px-4 py-2 text-black"
+              value={token}
+              onChange={(e) => setToken(e.target.value)}
+              placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -82,6 +79,7 @@ const Page = () => {
               path={ep.path}
               hasBody={ep.hasBody}
               baseUrl={baseUrl}
+              token={token}
             />
           ))}
         </div>
