@@ -5,21 +5,21 @@ import { TestEndpoint } from "@/components/TestEndpoint";
 const endpoints = [
   // Auth
   { title: "Test Environment", method: "GET", path: "/auth/test-env" },
-  { title: "Sign Up", method: "POST", path: "/auth/signup", hasBody: true },
-  { title: "Log In", method: "POST", path: "/auth/login", hasBody: true },
+  { title: "Sign Up", method: "POST", path: "/auth/signup", bodyFields: ["email", "password", "displayName", "profilePhoto", "bio"] },
+  { title: "Log In", method: "POST", path: "/auth/login", bodyFields: ["email", "password"] },
 
   // Profile
   { title: "Get Current Profile", method: "GET", path: "/auth/me" },
-  { title: "Update Profile", method: "PUT", path: "/auth/me", hasBody: true },
+  { title: "Update Profile", method: "PUT", path: "/auth/me", bodyFields: ["displayName", "profilePhoto", "bio"] },
 
   // Body
-  { title: "Create Body (Admin)", method: "POST", path: "/body", hasBody: true },
+  { title: "Create Body (Admin)", method: "POST", path: "/body", bodyFields: ["fullname", "sex", "dateOfBirth", "placeOfBirth", "nickname", "phoneNumber", "occupation", "fatherId", "motherId", "isAlive", "deathDate", "maritalStatus", "notes"] },
   { title: "Get Family Tree", method: "GET", path: "/body/tree" },
   { title: "Get Paginated Bodies", method: "GET", path: "/body" },
   { title: "Get Body by ID", method: "GET", path: "/body/:id" },
-  { title: "Update Body", method: "PUT", path: "/body/:id", hasBody: true },
-  { title: "Add Spouse (Admin)", method: "POST", path: "/body/:id/spouse", hasBody: true },
-  { title: "Update Spouse Status", method: "PUT", path: "/body/:id/spouse/:spouseId", hasBody: true },
+  { title: "Update Body", method: "PUT", path: "/body/:id", bodyFields: ["fullname", "sex", "dateOfBirth", "placeOfBirth", "nickname", "phoneNumber", "occupation", "fatherId", "motherId", "isAlive", "deathDate", "maritalStatus", "notes"] },
+  { title: "Add Spouse (Admin)", method: "POST", path: "/body/:id/spouse", bodyFields: ["spouseId", "status", "marriageDate"] },
+  { title: "Update Spouse Status", method: "PUT", path: "/body/:id/spouse/:spouseId", bodyFields: ["status", "endDate"] },
   { title: "Remove Spouse (Admin)", method: "DELETE", path: "/body/:id/spouse/:spouseId" },
 
   // Admin
@@ -27,7 +27,7 @@ const endpoints = [
   { title: "Approve User (Admin)", method: "PUT", path: "/admin/users/:id/approve" },
   { title: "Decline User (Admin)", method: "PUT", path: "/admin/users/:id/decline" },
   { title: "Promote User to Admin", method: "PUT", path: "/admin/users/:id/promote" },
-  { title: "Link Body to User", method: "PUT", path: "/admin/users/:id/body", hasBody: true },
+  { title: "Link Body to User", method: "PUT", path: "/admin/users/:id/body", bodyFields: ["bodyId"] },
   { title: "Unlink Body from User", method: "DELETE", path: "/admin/users/:id/body" },
 
   // Cloudinary

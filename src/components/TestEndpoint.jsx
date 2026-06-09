@@ -1,20 +1,29 @@
 "use client";
 import { useState } from "react";
 
-export const TestEndpoint = ({ title, method, path, hasBody = false, baseUrl, token }) => {
+export const TestEndpoint = ({ title, method, path, bodyFields = [], baseUrl, token }) => {
   const paramMatches = path.match(/:[a-zA-Z]+/g) || [];
   const initialParams = {};
   paramMatches.forEach((match) => {
     initialParams[match.substring(1)] = "";
   });
 
+  const initialBody = {};
+  bodyFields.forEach((field) => {
+    initialBody[field] = "";
+  });
+
   const [params, setParams] = useState(initialParams);
-  const [body, setBody] = useState("");
+  const [bodyVals, setBodyVals] = useState(initialBody);
   const [response, setResponse] = useState(null);
   const [loading, setLoading] = useState(false);
 
   const handleParamChange = (key, value) => {
     setParams((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const handleBodyChange = (key, value) => {
+    setBodyVals((prev) => ({ ...prev, [key]: value }));
   };
 
   const executeRequest = () => {
@@ -39,8 +48,18 @@ export const TestEndpoint = ({ title, method, path, hasBody = false, baseUrl, to
       options.headers["Authorization"] = `Bearer ${token}`;
     }
 
-    if (hasBody && body) {
-      options.body = body;
+    if (bodyFields.length > 0) {
+      // Filter out empty strings to avoid sending optional fields as empty strings
+      const payload = {};
+      Object.keys(bodyVals).forEach(key => {
+        if (bodyVals[key] !== "") {
+          // Attempt to convert to boolean or number if applicable, but keep it simple
+          if (bodyVals[key] === "true") payload[key] = true;
+          else if (bodyVals[key] === "false") payload[key] = false;
+          else payload[key] = bodyVals[key];
+        }
+      });
+      options.body = JSON.stringify(payload);
     }
 
     fetch(url, options)
@@ -107,16 +126,21 @@ export const TestEndpoint = ({ title, method, path, hasBody = false, baseUrl, to
           </div>
         ))}
 
-        {hasBody && (
-          <div className="flex flex-col">
-            <label className="text-sm text-gray-600 mb-1">Body (JSON string)</label>
-            <textarea
-              className="border border-gray-300 rounded px-3 py-2 text-sm font-mono text-black"
-              rows={4}
-              value={body}
-              onChange={(e) => setBody(e.target.value)}
-              placeholder='{"key": "value"}'
-            />
+        {bodyFields.length > 0 && (
+          <div className="flex flex-col gap-3 mt-2 border-t pt-3">
+            <h4 className="text-sm font-semibold text-gray-700">Body</h4>
+            {bodyFields.map((field) => (
+              <div key={field} className="flex flex-col">
+                <label className="text-sm text-gray-600 mb-1">{field}</label>
+                <input
+                  type="text"
+                  className="border border-gray-300 rounded px-3 py-2 text-sm text-black"
+                  value={bodyVals[field]}
+                  onChange={(e) => handleBodyChange(field, e.target.value)}
+                  placeholder={`Enter ${field}...`}
+                />
+              </div>
+            ))}
           </div>
         )}
 
