@@ -35,7 +35,7 @@ const endpoints = [
 ];
 
 const Page = () => {
-  const [baseUrl, setBaseUrl] = useState("http://localhost:3000");
+  const [baseUrl, setBaseUrl] = useState("http://localhost:4000/api");
   const [token, setToken] = useState("");
 
   return (
