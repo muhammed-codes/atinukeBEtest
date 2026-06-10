@@ -7,6 +7,8 @@ const endpoints = [
   { title: "Test Environment", method: "GET", path: "/auth/test-env" },
   { title: "Sign Up", method: "POST", path: "/auth/signup", bodyFields: ["email", "password", "displayName", "profilePhoto", "bio"] },
   { title: "Log In", method: "POST", path: "/auth/login", bodyFields: ["email", "password"] },
+  { title: "Forgot Password", method: "POST", path: "/auth/forgot-password", bodyFields: ["email"] },
+  { title: "Change Password", method: "POST", path: "/auth/change-password", bodyFields: ["password"] },
 
   // Profile
   { title: "Get Current Profile", method: "GET", path: "/auth/me" },
@@ -77,7 +79,7 @@ const Page = () => {
               title={ep.title}
               method={ep.method}
               path={ep.path}
-              hasBody={ep.hasBody}
+              bodyFields={ep.bodyFields}
               baseUrl={baseUrl}
               token={token}
             />
